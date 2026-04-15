@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Brow — 自然系霧眉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #faf6f1;
+  --warm: #f0e8dc;
+  --brown-light: #c8a882;
+  --brown: #9b7355;
+  --brown-dark: #6b4f36;
+  --espresso: #3d2b1f;
+  --gold: #c9a84c;
+  --gold-light: #e8d5a3;
+  --text: #3d2b1f;
+  --text-soft: #7a5c44;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.brand-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: var(--warm);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #fff;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.line-btn {
+  display: block;
+  text-align: center;
+  background: #06C755;
+  color: #fff;
+  padding: 12px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+  <div class="brand-name">Aura Brow</div>
+  <h2>自然系霧眉</h2>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('price')">價目</button>
+  <button class="tab-btn" onclick="switchTab('booking')">預約</button>
+</div>
+
+<div id="panel-price" class="panel active">
+  <div class="card">
+    <h3>補色價目</h3>
+    <p>三個月內免費</p>
+    <p>半年內 $3500</p>
+    <p>半年後 $4500</p>
+  </div>
+</div>
+
+<div id="panel-booking" class="panel">
+  <div class="card">
+    <h3>預約規範</h3>
+    <p>訂金 $1000</p>
+    <p>需提前三天改期</p>
+  </div>
+</div>
+
+<a href="https://lin.ee/Oyjgpfl" target="_blank" class="line-btn">
+LINE 預約
+</a>
+
+</div>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+</script>
+
+</body>
+</html>
